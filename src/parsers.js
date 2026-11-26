@@ -156,7 +156,7 @@
   // Calendar year of a month inside an academic year "2026/2027": Aug–Dec are the first year.
   function yearFor(ay, monthIndex) {
     const [first, second] = ay.split('/').map(Number);
-    return monthIndex >= 6 ? first : second;
+    return monthIndex >= 7 ? first : second;
   }
 
   // "By Date" view: one entry per class meeting with date, start, course, type and room.

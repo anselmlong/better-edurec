@@ -344,6 +344,26 @@ test('parseSessions reads dated meetings and places January in the next year', (
   assert.equal(r.sessions[2].date, '2027-01-11');
 });
 
+test('parseSessions keeps Special Term (Part 2) July classes in the second calendar year', () => {
+  const r = parseSessions(`
+2026/2027 Special Term (Part 2)
+By Class
+By Date
+Monday June 28
+10:00AM
+ABC 2101  Lecture
+Room: LT01
+Status: Enrolled
+Monday July 12
+10:00AM
+ABC 2101  Lecture
+Room: LT01
+Status: Enrolled
+`);
+  assert.equal(r.term, '2026/2027 Special Term (Part 2)');
+  assert.deepEqual(r.sessions.map((s) => s.date), ['2027-06-28', '2027-07-12']);
+});
+
 test('parseSlots reads weekly end times without duplicates', () => {
   assert.deepEqual(parseSlots(BY_CLASS).slots, [
     { code: 'XY3219', day: 'Tuesday', start: '14:00', end: '15:00' },

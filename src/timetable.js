@@ -96,7 +96,7 @@
     if (!t) return out;
     await Promise.all(courses.map(async (c) => {
       try {
-        const res = await fetch('https://api.nusmods.com/v2/' + t.ay + '/modules/' + encodeURIComponent(c.code) + '.json');
+        const res = await fetch('https://api.nusmods.com/v2/' + t.ay + '/modules/' + encodeURIComponent(c.code) + '.json', { signal: AbortSignal.timeout(3000) });
         if (!res.ok) return;
         const data = await res.json();
         const sem = (data.semesterData || []).find((s) => s.semester === t.sem);
@@ -113,10 +113,12 @@
     const c = classesSnap && classesSnap.value;
     if (!c || !c.courses.length) return false;
     const win = window.open('about:blank', '_blank');
+    if (win) win.opener = null;
     const lists = await fetchClassLists(c.courses, c.term);
     const url = nusmodsLink(c.courses, c.term, lists);
-    if (win && url) win.location.href = url;
-    else if (url) location.href = url;
+    if (!url) win?.close();
+    else if (win) win.location.href = url;
+    else location.href = url;
     return !!url;
   }
 
